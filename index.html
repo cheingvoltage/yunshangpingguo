@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  云上平果 · yunshangpingguo.cheingvoltage.workers.dev
+  云上平果 · cheingvoltage.github.io/yunshangpingguo
   作者信息修改区：搜索「作者」一节，把 ZJR 换成你的名字/昵称，
   把标签与介绍换成你的，并按需加入你的主页链接（B站/GitHub/邮箱）。
   画面全部由云上平果数据与程序生成，无借用素材。
@@ -120,6 +120,33 @@ h2{font-size:clamp(36px,5.6vw,68px);font-weight:600;letter-spacing:.02em;line-he
 .reveal{opacity:0;transform:translateY(44px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
 .reveal.in{opacity:1;transform:none}
 @media(max-width:820px){.author{grid-template-columns:1fr}.trow{grid-template-columns:1fr;gap:8px}nav{gap:15px;padding:11px 18px;font-size:12px}nav .hideS{display:none}}
+
+/* --- 移动端与对比度修复 (2026-12-17 评审) --- */
+h2,.kicker,.card h3{text-wrap:balance}
+.card h3{font-size:clamp(23px,3vw,28px)}
+.card .glass,.gitem .cap{background:rgba(14,18,26,.76);-webkit-backdrop-filter:blur(12px) saturate(140%);backdrop-filter:blur(12px) saturate(140%);border:1px solid rgba(255,255,255,.16);box-shadow:0 18px 44px rgba(0,0,0,.28);color:#fff}
+.card .glass::after,.gitem .cap::after,.stat.glass::after{display:none}
+.card p{color:#eef1f6;opacity:1}
+.gitem .cap span{color:#dfe5ee;opacity:1}
+.stat.glass{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.tag.core{border-color:rgba(209,77,46,.45);color:var(--clay-d);font-weight:600}
+.portrait img{object-position:center 12%;filter:contrast(1.06) saturate(1.04)}
+.finale .domain{font-size:clamp(13px,3.4vw,20px);letter-spacing:.18em;word-break:break-all;line-height:1.7}
+.gcount{position:absolute;top:16px;right:16px;background:rgba(14,18,26,.72);color:#fff;border-radius:999px;padding:5px 13px;font-size:12px;letter-spacing:.16em;backdrop-filter:blur(8px)}
+@media(max-width:768px){
+ .kicker{letter-spacing:.24em;font-size:12px;line-height:1.9}
+ .card{min-height:380px;padding:18px}
+ .card .no{left:20px;top:18px}
+ .statgrid{grid-template-columns:repeat(2,1fr);gap:14px}
+ .stat{padding:22px 20px;border-radius:22px}
+ .stat .num{font-size:clamp(36px,10vw,48px)}
+ .stat .lab{letter-spacing:.22em;font-size:13px}
+ .gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding:4px 4px 18px;margin:0 -4px;scrollbar-width:none}
+ .gallery::-webkit-scrollbar{display:none}
+ .gitem,.gitem.tall{flex:0 0 84%;min-height:430px;scroll-snap-align:center}
+ .finale{padding:100px 20px 64px}
+ .finale .arcword{letter-spacing:.5em;text-indent:.5em}
+}
 </style>
 </head>
 <body>
@@ -143,8 +170,8 @@ h2{font-size:clamp(36px,5.6vw,68px);font-weight:600;letter-spacing:.02em;line-he
   <h1 class="serif"><span class="thin">一座城市，</span><br>如何被重新看见？</h1>
   <p class="sub">云上平果 · 广西平果数字孪生<br>周敬人作品 · 正在开发中</p>
   <div class="btnrow">
-    <a class="btn solid" href="#film">▶&nbsp; 观看预告片</a>
-    <a class="btn glass" href="demo.html">抢先体验 Demo</a>
+    <a class="btn solid" href="demo.html">打开建筑还原 Demo →</a>
+    <a class="btn glass" href="#film">▶&nbsp; 观看预告片</a>
   </div>
 </header>
 
@@ -174,7 +201,7 @@ h2{font-size:clamp(36px,5.6vw,68px);font-weight:600;letter-spacing:.02em;line-he
   <div class="stats reveal">
     <div class="kicker" style="color:#e8a184">DIGITAL TWIN · 数字孪生</div>
     <h2 style="margin-top:16px">没有一帧借来的画面。<br>她由自己的数据画成。</h2>
-    <p class="lead">建筑轮廓来自开放数据并逐栋清洗、去重、校准；颜色来自对这座城的真实采样。最终形态是一个单文件、离线可开的 3D 世界——双击就能走进平果。</p>
+    <p class="lead">建筑轮廓从 6,404 栋原始轮廓中清洗、去重、校准后，当前保留 5,521 栋；颜色来自对这座城的真实采样。最终形态是一个单文件、离线可开的 3D 世界——双击就能走进平果。</p>
     <div class="statgrid">
       <div class="stat glass"><div class="num">5,521</div><div class="lab">栋建筑</div></div>
       <div class="stat glass"><div class="num">669</div><div class="lab">段道路</div></div>
@@ -188,14 +215,14 @@ h2{font-size:clamp(36px,5.6vw,68px);font-weight:600;letter-spacing:.02em;line-he
   <h2 class="reveal">进展</h2>
   <p class="lead reveal">这是一个持续开发中的项目。下面是它现在真实走到的位置——不夸大，也不藏着。</p>
   <div class="timeline">
-    <div class="trow reveal"><div class="when">已完成</div><div>
-      <h3>建筑还原管线<span class="badge done">DONE</span></h3>
-      <p>6,404 栋候选轮廓清洗、与实测建筑和路网去重排他、高度校准、统一数据包导出、22 种材质颜色色板。压路的建筑已裁剪，与道路零侵入。</p></div></div>
-    <div class="trow reveal"><div class="when">进行中</div><div>
-      <h3>验收与整合<span class="badge now">NOW</span></h3>
+    <div class="trow reveal"><div class="when">PHASE 01</div><div>
+      <h3>建筑还原管线<span class="badge done">已完成</span></h3>
+      <p>从 6,404 栋原始轮廓中清洗、与实测建筑和路网去重排他、高度校准后保留 5,521 栋，统一数据包导出、22 种材质颜色色板。压路的建筑已裁剪，与道路零侵入。</p></div></div>
+    <div class="trow reveal"><div class="when">PHASE 02</div><div>
+      <h3>验收与整合<span class="badge now">进行中</span></h3>
       <p>数据包验收门禁，以及把 5,521 栋彩色建筑整合进可步行、可驾驶的开放世界版本。地标细化也在这一阶段。</p></div></div>
-    <div class="trow reveal"><div class="when">接下来</div><div>
-      <h3>活的世界<span class="badge next">NEXT</span></h3>
+    <div class="trow reveal"><div class="when">PHASE 03</div><div>
+      <h3>活的世界<span class="badge next">接下来</span></h3>
       <p>NPC、天气与玩法，车辆与建筑的真实材质。让这座城不只是被看见，而是能生活在里面。</p></div></div>
   </div>
   <div class="btnrow" style="justify-content:flex-start;margin-top:44px">
@@ -228,11 +255,11 @@ h2{font-size:clamp(36px,5.6vw,68px);font-weight:600;letter-spacing:.02em;line-he
       <div class="big serif" style="margin-top:20px">把家乡，<br>装进一个文件里。</div>
       <p>我是周敬人，2009 年生，也可以叫我 Cheing 或 ZJR——云上平果的作者，一名来自广西平果的学生开发者。这座城是我长大的地方：右江的弯、马头山的塔、红顶蓝顶和米黄的墙，都是我每天看惯了的风景。</p>
       <p>云上平果始于一个很朴素的想法：如果有一天离开了这里，能不能随时打开电脑，就走回平果的街道上？于是从路网、建筑轮廓、屋顶的颜色开始，一栋一栋地还原。没有团队，没有预算，只有一台电脑，和对这座城的熟悉。</p>
-      <p>我的四个方向是航空、编程、编曲与无线电。其中编曲走得最远：我是 Apple 认证的 Apple Teacher，长期使用 Logic Pro 进行编曲与制作，偏爱 UK Dubstep 与 Dubstep 的低频质感——这个站的预告片配乐，就是这种声音审美的延伸。</p>
+      <p>航空、编程、编曲、无线电，是我看世界的四种方式：从驾驶舱俯瞰、用代码重建、用低频建造声音、先找塔再看风景。深色数据区的对比和利落的字距，多少带着 UK Dubstep 声音审美的影子。</p>
       <p>它是我写给家乡的一封长信，也是我练习把想象做成实物的地方：真实的数据、诚实的标注、不借来的画面。做不到的就写“开发中”，做到的每一栋楼，都经得起放大看。</p>
       <div class="tags">
-        <span class="tag">数字孪生</span><span class="tag">GIS 数据</span><span class="tag">3D 开放世界</span>
-        <span class="tag">单文件离线</span><span class="tag">广西 · 平果</span><span class="tag" style="background:var(--ink);color:#fff;border-color:var(--ink)">Apple Teacher 认证</span><span class="tag">Logic Pro</span>
+        <span class="tag core">数字孪生</span><span class="tag">GIS 数据</span><span class="tag">3D 开放世界</span>
+        <span class="tag">单文件离线</span><span class="tag">广西 · 平果</span><span class="tag">Apple Teacher 认证</span><span class="tag">Logic Pro</span>
       </div>
       <div class="quote">
         <div class="q serif">「一座城市，可以没有飞机场，<br>但是不能没有飞行员。」</div>
@@ -249,9 +276,9 @@ h2{font-size:clamp(36px,5.6vw,68px);font-weight:600;letter-spacing:.02em;line-he
     <article class="icard reveal"><div class="no">01 · AVIATION</div><h3>航空</h3>
       <p>始于 2019 年的《中国机长》。系统研究 A320 的标准操作程序（SOP）与座舱流程，在家搭建飞行模拟座舱，在模拟飞行中练习完整的航班运行：检查单、导航、进近与落地。航空教会我的，是程序、纪律与对天空的敬畏——云上平果的视角，正是从驾驶舱里俯瞰家乡的视角。</p></article>
     <article class="icard reveal"><div class="no">02 · PROGRAMMING</div><h3>编程</h3>
-      <p>以 GIS 数据工程与 Three.js 3D 开发为主线。云上平果即是代表作：6,404 栋建筑候选轮廓的清洗、去重与高度校准，5,521 栋建筑的统一数据包，最终收束为一个单文件、离线可开的数字孪生与开放世界。原则只有一条——真实数据，诚实标注，不造假景。</p></article>
-    <article class="icard reveal"><div class="no">03 · MUSIC PRODUCTION</div><h3>编曲 · Apple Teacher</h3>
-      <p>Apple 认证 Apple Teacher。长期使用 Logic Pro 进行编曲、声音设计与混音，专注 UK Dubstep 与 Dubstep：growl bass 的合成与调制、低频的层次与冲击力，是我最着迷的部分。也为校运会做过中国鼓的编配统筹——从电子低频到传统鼓乐，声音的秩序感是相通的。</p></article>
+      <p>以 GIS 数据工程与 Three.js 3D 开发为主线。云上平果即是代表作：6,404 栋原始轮廓清洗、去重、校准后保留 5,521 栋，收束为统一数据包，最终收束为一个单文件、离线可开的数字孪生与开放世界。原则只有一条——真实数据，诚实标注，不造假景。</p></article>
+    <article class="icard reveal"><div class="no">03 · MUSIC PRODUCTION</div><h3>编曲</h3>
+      <p>长期使用 Logic Pro 进行编曲、声音设计与混音，专注 UK Dubstep 与 Dubstep：growl bass 的合成与调制、低频的层次与冲击力，是我最着迷的部分。也为校运会做过中国鼓的编配统筹——从电子低频到传统鼓乐，声音的秩序感是相通的。</p></article>
     <article class="icard reveal"><div class="no">04 · RADIO</div><h3>无线电</h3>
       <p>着迷于塔与信号：广播塔、微波站，以及航空导航台 NDB、VOR、DME 与 ILS 的工作原理。别人看风景先看山水，我先找塔。平果马头山上的白龙塔与微波站，是这座城的两个坐标，也是云上平果优先还原的地标。</p></article>
   </div>
@@ -262,15 +289,16 @@ h2{font-size:clamp(36px,5.6vw,68px);font-weight:600;letter-spacing:.02em;line-he
   <div class="big">平果。</div>
   <div class="arcword serif">沿弧而生</div>
   <div class="foot">
-    YUNSHANGPINGGUO.CHEINGVOLTAGE.WORKERS.DEV<br>
+    <span class="domain">CHEINGVOLTAGE.GITHUB.IO/YUNSHANGPINGGUO</span><br>
     南国铝都 · 右江中游<br>
-    画面由云上平果数据与程序生成 · 建筑轮廓 CMAB / OpenStreetMap 开放数据<br>
+    画面由云上平果数据与程序生成 · 建筑轮廓 CMAB · 路网 OpenStreetMap · 高程 Copernicus DEM<br>
     © 2026 周敬人 Cheing · 云上平果
   </div>
 </footer>
 
 <script>
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});
+document.querySelectorAll('.gitem').forEach((el,i,a)=>{const c=document.createElement('span');c.className='gcount';c.textContent=(i+1)+' / '+a.length;el.appendChild(c)});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 document.querySelectorAll('.glass').forEach(el=>{
   el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();

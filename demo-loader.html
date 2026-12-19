@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>云上平果 · 城市公园与校园街景</title>
+<style>body{margin:0;background:#0e1620;color:#e8eef4;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;display:flex;align-items:center;justify-content:center;height:100vh}.box{text-align:center}h1{font-size:20px;letter-spacing:.1em}p{color:#9eb1bf;font-size:14px}.bar{width:260px;height:6px;background:#22303e;border-radius:3px;margin:18px auto;overflow:hidden}.fill{height:100%;width:0;background:#59ecf1;transition:width .2s}</style>
+</head>
+<body>
+<div class="box"><h1>云上平果</h1><p id="msg">正在加载城市公园与校园街景…</p><div class="bar"><div class="fill" id="fill"></div></div><p id="pct">0%</p></div>
+<script>
+(async()=>{
+ const msg=document.getElementById('msg'),fill=document.getElementById('fill'),pct=document.getElementById('pct');
+ try{
+  const res=await fetch('demo.html.gz');
+  if(!res.ok) throw new Error('HTTP '+res.status);
+  const total=+res.headers.get('content-length')||0;
+  const reader=res.body.getReader();let received=0;const chunks=[];
+  while(true){const{done,value}=await reader.read();if(done)break;chunks.push(value);received+=value.length;
+   if(total){const p=Math.min(100,Math.round(received/total*100));fill.style.width=p+'%';pct.textContent=p+'%';}}
+  msg.textContent='正在解压…';
+  const blob=new Blob(chunks);
+  const stream=blob.stream().pipeThrough(new DecompressionStream('gzip'));
+  const html=await new Response(stream).text();
+  document.open();document.write(html);document.close();
+ }catch(e){msg.textContent='加载失败：'+e.message+'。请刷新重试，或使用 Chrome / Edge 打开。';}
+})();
+</script>
+</body>
+</html>

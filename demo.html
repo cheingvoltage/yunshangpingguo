@@ -12,7 +12,7 @@
 (async()=>{
  const msg=document.getElementById('msg'),fill=document.getElementById('fill'),pct=document.getElementById('pct');
  try{
-  const res=await fetch('demo.html.gz?v=5.9',{cache:'no-cache'});
+  const res=await fetch('demo.html.gz?v=5.9.1',{cache:'no-cache'});
   if(!res.ok) throw new Error('HTTP '+res.status);
   const total=+res.headers.get('content-length')||0;
   const reader=res.body.getReader();let received=0;const chunks=[];

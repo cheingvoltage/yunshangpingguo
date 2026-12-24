@@ -2,30 +2,42 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>云上平果 · 网页联机 v5.9</title>
-<style>body{margin:0;background:#0e1620;color:#e8eef4;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;display:flex;align-items:center;justify-content:center;height:100vh}.box{text-align:center}h1{font-size:20px;letter-spacing:.1em}p{color:#9eb1bf;font-size:14px}.bar{width:260px;height:6px;background:#22303e;border-radius:3px;margin:18px auto;overflow:hidden}.fill{height:100%;width:0;background:#59ecf1;transition:width .2s}</style>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>云上平果 Demo · 周敬人 Cheing — 广西平果数字孪生</title>
+<meta name="description" content="云上平果互动演示，探索广西平果数字孪生城市、航拍场景与开放世界。">
+<style>
+body{margin:0;background:#0e1620;color:#e8eef4;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;min-height:100dvh}.box{text-align:center;padding:20px}h1{font-size:20px;letter-spacing:.1em}p{color:#9eb1bf;font-size:14px}.bar{width:min(260px,75vw);height:6px;background:#22303e;border-radius:3px;margin:18px auto;overflow:hidden}.fill{height:100%;width:0;background:#59ecf1;transition:width .2s}
+</style>
 </head>
 <body>
-<div class="box"><h1>云上平果</h1><p id="msg">正在加载云上平果 V6.2L…</p><div class="bar"><div class="fill" id="fill"></div></div><p id="pct">0%</p></div>
+<div class="box"><h1>云上平果</h1><p id="msg">正在加载云上平果 V6.4S2…</p><div class="bar" role="progressbar" aria-label="加载进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="fill" id="fill"></div></div><p id="pct" aria-live="polite">0%</p></div>
 <script>
 (async()=>{
- const msg=document.getElementById('msg'),fill=document.getElementById('fill'),pct=document.getElementById('pct');
+ const msg=document.getElementById('msg'),fill=document.getElementById('fill'),pct=document.getElementById('pct'),bar=document.querySelector('.bar');
+ const version='6.4S2-0f6765b6f420', names=['demo.part1.gz','demo.part2.gz'], sizes=[20244306,20244307], total=sizes[0]+sizes[1];
+ const update=n=>{const p=Math.min(100,Math.floor(n/total*100));fill.style.width=p+'%';pct.textContent=p+'%';bar.setAttribute('aria-valuenow',p);};
  try{
-  const res=await fetch('demo.html.gz?v=6.2L',{cache:'no-cache'});
-  if(!res.ok) throw new Error('HTTP '+res.status);
-  const total=+res.headers.get('content-length')||0;
-  const reader=res.body.getReader();let received=0;const chunks=[];
-  while(true){const{done,value}=await reader.read();if(done)break;chunks.push(value);received+=value.length;
-   if(total){const p=Math.min(100,Math.round(received/total*100));fill.style.width=p+'%';pct.textContent=p+'%';}}
-  msg.textContent='正在解压…';
-  const blob=new Blob(chunks);
-  const stream=blob.stream().pipeThrough(new DecompressionStream('gzip'));
+  if(typeof DecompressionStream==='undefined') throw new Error('浏览器不支持 gzip 解压');
+  const buffers=[];let received=0;
+  for(let i=0;i<names.length;i++){
+   msg.textContent='正在下载第 '+(i+1)+' / '+names.length+' 卷…';
+   const res=await fetch(names[i]+'?v='+encodeURIComponent(version));
+   if(!res.ok) throw new Error(names[i]+' HTTP '+res.status);
+   if(!res.body) throw new Error('无法读取 '+names[i]);
+   const reader=res.body.getReader(),chunks=[];let length=0;
+   while(true){const {done,value}=await reader.read();if(done)break;chunks.push(value);length+=value.length;received+=value.length;update(received);}
+   if(length!==sizes[i]) throw new Error(names[i]+' 大小不符，预期 '+sizes[i]+' 字节，实际 '+length+' 字节');
+   const bytes=new Uint8Array(length);let offset=0;for(const chunk of chunks){bytes.set(chunk,offset);offset+=chunk.length;}buffers.push(bytes.buffer);
+  }
+  msg.textContent='正在拼接并解压…';
+  const joined=new Uint8Array(total);joined.set(new Uint8Array(buffers[0]),0);joined.set(new Uint8Array(buffers[1]),sizes[0]);
+  const stream=new Blob([joined]).stream().pipeThrough(new DecompressionStream('gzip'));
   const html=await new Response(stream).text();
   document.open();document.write(html);document.close();
- }catch(e){msg.textContent='加载失败：'+e.message+'。请刷新重试，或使用 Chrome / Edge 打开。';}
+  document.title='云上平果 Demo · 周敬人 Cheing — 广西平果数字孪生';
+  let meta=document.querySelector('meta[name="description"]');if(!meta){meta=document.createElement('meta');meta.name='description';document.head.appendChild(meta);}meta.content='云上平果互动演示，探索广西平果数字孪生城市、航拍场景与开放世界。';
+ }catch(e){msg.textContent='加载失败：'+e.message+'。请检查网络或使用 Chrome / Edge 打开。';pct.textContent='加载失败';console.error('Demo 加载失败',e);}
 })();
 </script>
 <span id="busuanzi_value_page_pv" style="display:none"></span><script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
-</body>
-</html>
+</body></html>

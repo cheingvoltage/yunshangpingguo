@@ -1,44 +1,122 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>云上平果 Demo · 周敬人 Cheing — 广西平果数字孪生</title>
-<meta name="description" content="云上平果互动演示，探索广西平果数字孪生城市、航拍场景与开放世界。">
+<meta name="description" content="云上平果在线演示 Demo — 周敬人 Cheing 打造的广西平果 3D 数字孪生与开放世界驾驶模拟，含平果文化公园、市政广场、平果三中、铝业生活区与全域公路探索。">
+<script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 <style>
-body{margin:0;background:#0e1620;color:#e8eef4;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;min-height:100dvh}.box{text-align:center;padding:20px}h1{font-size:20px;letter-spacing:.1em}p{color:#9eb1bf;font-size:14px}.bar{width:min(260px,75vw);height:6px;background:#22303e;border-radius:3px;margin:18px auto;overflow:hidden}.fill{height:100%;width:0;background:#59ecf1;transition:width .2s}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:100%;height:100%;background:#0e2028;color:#eef6f4;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;overflow:hidden;display:flex;align-items:center;justify-content:center}
+  .card{width:min(440px,90vw);padding:32px 28px;border-radius:20px;background:rgba(16,35,42,.92);border:1px solid rgba(223,255,115,.22);box-shadow:0 20px 60px rgba(0,0,0,.45);text-align:center}
+  .brand{display:inline-flex;align-items:center;gap:10px;margin-bottom:14px;color:#dfff73;font-weight:800;font-size:22px;letter-spacing:.04em}
+  .sub{font-size:13px;color:#9eb7bc;margin-bottom:24px;line-height:1.5}
+  .track{width:100%;height:10px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden;margin-bottom:12px}
+  .bar{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#9de346,#dfff73);transition:width .18s ease}
+  .status{font-size:13px;color:#d9ecea;min-height:20px;margin-bottom:6px}
+  .detail{font-size:12px;color:#8aa4aa;font-variant-numeric:tabular-nums}
+  .pv{margin-top:20px;font-size:11px;color:#6e888e}
+  .err{color:#ff9b9b;margin-top:14px;font-size:12px;line-height:1.6;display:none;word-break:break-word}
 </style>
 </head>
 <body>
-<div class="box"><h1>云上平果</h1><p id="msg">正在加载云上平果 V6.4S2…</p><div class="bar" role="progressbar" aria-label="加载进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="fill" id="fill"></div></div><p id="pct" aria-live="polite">0%</p></div>
+<div class="card">
+  <div class="brand">
+    <svg width="28" height="24" viewBox="0 0 54 48" fill="currentColor" aria-hidden="true"><path d="M2 33 18 11 29 26 37 16 52 33 44 33 37 25 29 36 18 21 10 33Z"/><path d="M4 39h46v4H4z" opacity=".65"/></svg>
+    <span>云上平果 Demo</span>
+  </div>
+  <div class="sub">广西平果 3D 数字孪生与开放世界驾驶体验<br>版本 v20261225 · 完整资源分卷加载中</div>
+  <div class="track"><div class="bar" id="bar"></div></div>
+  <div class="status" id="status">准备下载资源…</div>
+  <div class="detail" id="detail">0.00 / 39.15 MB</div>
+  <div class="err" id="err"></div>
+  <div class="pv"><span id="busuanzi_container_page_pv">本页访问 <span id="busuanzi_value_page_pv">-</span> 次</span></div>
+</div>
 <script>
-(async()=>{
- const msg=document.getElementById('msg'),fill=document.getElementById('fill'),pct=document.getElementById('pct'),bar=document.querySelector('.bar');
- const version='6.4S2-bb9e9412dc28', names=['demo.part1.gz','demo.part2.gz'], sizes=[20522347,20522347], total=sizes.reduce((a,b)=>a+b,0);
- const update=n=>{const p=Math.min(100,Math.floor(n/total*100));fill.style.width=p+'%';pct.textContent=p+'%';bar.setAttribute('aria-valuenow',p);};
- try{
-  if(typeof DecompressionStream==='undefined') throw new Error('浏览器不支持 gzip 解压');
-  const buffers=[];let received=0;
-  for(let i=0;i<names.length;i++){
-   msg.textContent='正在下载第 '+(i+1)+' / '+names.length+' 卷…';
-   const res=await fetch(names[i]+'?v='+encodeURIComponent(version));
-   if(!res.ok) throw new Error(names[i]+' HTTP '+res.status);
-   if(!res.body) throw new Error('无法读取 '+names[i]);
-   const reader=res.body.getReader(),chunks=[];let length=0;
-   while(true){const {done,value}=await reader.read();if(done)break;chunks.push(value);length+=value.length;received+=value.length;update(received);}
-   if(length!==sizes[i]) throw new Error(names[i]+' 大小不符，预期 '+sizes[i]+' 字节，实际 '+length+' 字节');
-   const bytes=new Uint8Array(length);let offset=0;for(const chunk of chunks){bytes.set(chunk,offset);offset+=chunk.length;}buffers.push(bytes.buffer);
+(async () => {
+  const VERSION = '20261225';
+  const PARTS = ['demo.part1.gz', 'demo.part2.gz'];
+  const TOTAL_EST = 41052084;
+  const bar = document.getElementById('bar');
+  const status = document.getElementById('status');
+  const detail = document.getElementById('detail');
+  const errBox = document.getElementById('err');
+
+  function setProgress(loaded, total, label) {
+    const pct = Math.min(99, total > 0 ? Math.round(loaded / total * 100) : 0);
+    bar.style.width = pct + '%';
+    if (label) status.textContent = label;
+    detail.textContent = (loaded / 1048576).toFixed(2) + ' / ' + (total / 1048576).toFixed(2) + ' MB (' + pct + '%)';
   }
-  msg.textContent='正在拼接并解压…';
-  const joined=new Uint8Array(total);let pos=0;
-  for(let i=0;i<buffers.length;i++){joined.set(new Uint8Array(buffers[i]),pos);pos+=sizes[i];}
-  const stream=new Blob([joined]).stream().pipeThrough(new DecompressionStream('gzip'));
-  const html=await new Response(stream).text();
-  document.open();document.write(html);document.close();
-  document.title='云上平果 Demo · 周敬人 Cheing — 广西平果数字孪生';
-  let meta=document.querySelector('meta[name="description"]');if(!meta){meta=document.createElement('meta');meta.name='description';document.head.appendChild(meta);}meta.content='云上平果互动演示，探索广西平果数字孪生城市、航拍场景与开放世界。';
- }catch(e){msg.textContent='加载失败：'+e.message+'。请检查网络或使用 Chrome / Edge 打开。';pct.textContent='加载失败';console.error('Demo 加载失败',e);}
+
+  try {
+    if (typeof DecompressionStream === 'undefined') {
+      throw new Error('当前浏览器不支持 DecompressionStream(gzip)，请升级至新版 Chrome / Edge / Safari。');
+    }
+    let loadedTotal = 0;
+    const buffers = [];
+    for (let i = 0; i < PARTS.length; i++) {
+      const url = PARTS[i] + '?v=' + VERSION;
+      status.textContent = '正在下载资源卷 ' + (i + 1) + ' / ' + PARTS.length + '…';
+      const res = await fetch(url, { cache: 'no-store' });
+      if (!res.ok) throw new Error('下载失败: ' + PARTS[i] + ' (HTTP ' + res.status + ')');
+      if (res.body && res.body.getReader) {
+        const reader = res.body.getReader();
+        const chunks = [];
+        let partLen = 0;
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          chunks.push(value);
+          partLen += value.byteLength;
+          loadedTotal += value.byteLength;
+          setProgress(loadedTotal, TOTAL_EST);
+        }
+        const mergedPart = new Uint8Array(partLen);
+        let offset = 0;
+        for (const c of chunks) {
+          mergedPart.set(c, offset);
+          offset += c.byteLength;
+        }
+        buffers.push(mergedPart);
+      } else {
+        const ab = await res.arrayBuffer();
+        const u8 = new Uint8Array(ab);
+        loadedTotal += u8.byteLength;
+        buffers.push(u8);
+        setProgress(loadedTotal, TOTAL_EST);
+      }
+    }
+
+    const totalLen = buffers.reduce((s, b) => s + b.byteLength, 0);
+    const joined = new Uint8Array(totalLen);
+    let pos = 0;
+    for (const b of buffers) {
+      joined.set(b, pos);
+      pos += b.byteLength;
+    }
+
+    bar.style.width = '99%';
+    status.textContent = '正在解压完整游戏世界…';
+    detail.textContent = (totalLen / 1048576).toFixed(2) + ' MB 合并完成';
+
+    const ds = new DecompressionStream('gzip');
+    const stream = new Blob([joined]).stream().pipeThrough(ds);
+    const html = await new Response(stream).text();
+
+    bar.style.width = '100%';
+    status.textContent = '正在启动云上平果…';
+    document.open();
+    document.write(html);
+    document.close();
+  } catch (e) {
+    status.textContent = '加载失败';
+    errBox.style.display = 'block';
+    errBox.textContent = (e && e.message) ? e.message : String(e);
+    console.error('[demo loader]', e);
+  }
 })();
 </script>
-<span id="busuanzi_value_page_pv" style="display:none"></span><script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
-</body></html>
+</body>
+</html>

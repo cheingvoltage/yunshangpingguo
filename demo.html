@@ -14,7 +14,7 @@ body{margin:0;background:#0e1620;color:#e8eef4;font-family:-apple-system,"PingFa
 <script>
 (async()=>{
  const msg=document.getElementById('msg'),fill=document.getElementById('fill'),pct=document.getElementById('pct'),bar=document.querySelector('.bar');
- const version='6.4S2-0f6765b6f420', names=['demo.part1.gz','demo.part2.gz'], sizes=[20244306,20244307], total=sizes[0]+sizes[1];
+ const version='6.4S2-bb9e9412dc28', names=['demo.part1.gz','demo.part2.gz'], sizes=[20522347,20522347], total=sizes.reduce((a,b)=>a+b,0);
  const update=n=>{const p=Math.min(100,Math.floor(n/total*100));fill.style.width=p+'%';pct.textContent=p+'%';bar.setAttribute('aria-valuenow',p);};
  try{
   if(typeof DecompressionStream==='undefined') throw new Error('浏览器不支持 gzip 解压');
@@ -30,7 +30,8 @@ body{margin:0;background:#0e1620;color:#e8eef4;font-family:-apple-system,"PingFa
    const bytes=new Uint8Array(length);let offset=0;for(const chunk of chunks){bytes.set(chunk,offset);offset+=chunk.length;}buffers.push(bytes.buffer);
   }
   msg.textContent='正在拼接并解压…';
-  const joined=new Uint8Array(total);joined.set(new Uint8Array(buffers[0]),0);joined.set(new Uint8Array(buffers[1]),sizes[0]);
+  const joined=new Uint8Array(total);let pos=0;
+  for(let i=0;i<buffers.length;i++){joined.set(new Uint8Array(buffers[i]),pos);pos+=sizes[i];}
   const stream=new Blob([joined]).stream().pipeThrough(new DecompressionStream('gzip'));
   const html=await new Response(stream).text();
   document.open();document.write(html);document.close();
